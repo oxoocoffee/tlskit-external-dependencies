@@ -124,10 +124,10 @@ fi
 # Verify rootca certs
 if [[ $VERIFY == 1 ]]; then
     echo "Verifying signature for ${ROOTCA_ARCHIVE}"
-    if [ ! -f "${ROOTCA_ARCHIVE}.sig" ]; then
-        curl -A "${UA}" -L "https://github.com/tls-inspector/rootca/releases/download/${ROOTCA_VERSION}/${ROOTCA_BUNDLE_NAME}_ca_bundle.pem.sig" > "${ROOTCA_ARCHIVE}.sig"
+    if [ ! -f "${ROOTCA_ARCHIVE}.mldsa.sig" ]; then
+        curl -A "${UA}" -L "https://github.com/tls-inspector/rootca/releases/download/${ROOTCA_VERSION}/${ROOTCA_BUNDLE_NAME}_ca_bundle.pem.mldsa.sig" > "${ROOTCA_ARCHIVE}.sig"
     fi
-    openssl dgst -sha256 -verify rootca_signing_key.pem -signature ${ROOTCA_ARCHIVE}.sig ${ROOTCA_ARCHIVE}
+    openssl dgst -verify rootca_signing_key.pem -signature ${ROOTCA_ARCHIVE}.sig ${ROOTCA_ARCHIVE}
 fi
 
 ###########
