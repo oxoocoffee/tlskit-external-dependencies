@@ -1,3 +1,5 @@
 .build/
 .swiftpm/
 .DS_Store
+builder/macos/build/
+builder/macos/run.log
