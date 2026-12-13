@@ -21,7 +21,8 @@ import PackageDescription
 let package = Package(
     name: "tlskit-external-dependencies",
     platforms: [
-        .iOS(.v15)
+        .iOS(.v15),
+        .macOS(.v26)
     ],
     products: [
         .library(
